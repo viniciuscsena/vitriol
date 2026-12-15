@@ -1,0 +1,24 @@
+name: vitriol-dev
+
+# Local development: only Postgres runs in Docker; the app runs with `pnpm dev`.
+#   pnpm db:up / pnpm db:down
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vitriol
+      POSTGRES_PASSWORD: vitriol
+      POSTGRES_DB: vitriol
+    ports:
+      - "5432:5432"
+    volumes:
+      - vitriol_pg_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vitriol -d vitriol"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  vitriol_pg_dev:

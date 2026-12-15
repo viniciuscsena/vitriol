@@ -1,0 +1,45 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+
+# production
+build
+dist
+
+# env files
+.env
+.env.local
+.env.*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# testing
+coverage
+playwright-report
+test-results
+
+# editor / OS
+.DS_Store
+*.pem
+.idea
+.vscode
+
+# docker volumes (local dev)
+.docker/
+
+# claude code local state
+.claude/settings.local.json
+.claude/worktrees/
+.claude/skills/
+.agents/
+skills-lock.json
+
+# Maestri canvas role directories (per-terminal, machine-local)
+.maestri/
