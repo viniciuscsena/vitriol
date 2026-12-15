@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.docker
+.claude
+.maestri
+docs
+e2e
+test-results
+playwright-report
+coverage
+*.md
+.env*
+!.env.example

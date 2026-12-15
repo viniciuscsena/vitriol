@@ -1,0 +1,6 @@
+# Caddy obtains and renews a Let's Encrypt certificate automatically for APP_DOMAIN.
+# With APP_DOMAIN=http://localhost it serves plain HTTP, which is what local full-stack tests use.
+{$APP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
